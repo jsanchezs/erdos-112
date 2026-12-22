@@ -62,7 +62,20 @@ a choice of ordering.
    The one-ring check covers every order 61 through 80 separately, including
    even orders. No argument assumes that deleting vertices preserves symmetry.
 
-## Reproduction
+## Standalone verification
+
+The [v1.1.0 release](https://github.com/jsanchezs/erdos-112/releases/tag/v1.1.0)
+contains all 38 exclusions for k = 8 and 9. Use both parts for the
+two-ring case with k = 9. The five exclusions for k = 7 are in
+[standalone112.zip from v1.0.0](https://github.com/jsanchezs/erdos-112/releases/download/v1.0.0/standalone112.zip).
+
+On Linux with Python 3.10+ and [cake_lpr](https://github.com/tanyongkiam/cake_lpr/tree/2f20b1486c7c22d9e78417c6e956004b3f0bf1f2)
+on your PATH, extract each archive and run `python3 check.py` inside
+its directory. This checks the witness and selected sets, regenerates
+the CNF files byte for byte and checks the LRAT proofs with cake_lpr.
+These checks require neither Lean nor a SAT solver.
+
+## Reproducing the Lean proof
 
 Use Linux with Lean 4.24.0, its bundled CaDiCaL 2.1.2 and Python 3.10+
 with the standard library. In this directory run
@@ -96,8 +109,9 @@ The proof uses Lean's standard LRAT.check_sound theorem and native_decide.
 The final axiom reports include Lean.ofReduceBool and Lean.trustCompiler
 alongside propext, Classical.choice and Quot.sound. Verification therefore
 relies on Lean's native evaluation machinery. No sorry or custom axioms
-are required. The work was developed with OpenAI Codex and has not been
-independently reviewed.
+are required. The work was developed with OpenAI Codex.
+[Erdős Problem a Day](https://erdosproblemaday.com/submission/8wtzk6)
+independently checked the two-ring maximum of 38 for k = 7.
 
 ## Prior work and scope of novelty
 
